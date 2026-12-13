@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#099 Computer Vision Lab — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32Q20 12 32 12t28 20Q44 52 32 52T4 32z" fill="none" stroke="#6fd3e7" stroke-width="4"/><circle cx="32" cy="32" r="11" fill="none" stroke="#e8b93d" stroke-width="4"/><circle cx="32" cy="32" r="4" fill="#6fd3e7"/><path d="M32 6v8M32 50v8M6 32h8M50 32h8" stroke="#1f7a8c" stroke-width="3"/></svg>
+<div><div class="tag">#099 · Intermediate · TOUSI Project</div><h1>Computer Vision Lab</h1><div>Real pixel-level image processing in your browser — filters, edges, histogram.</div></div>
+</header>
+<main>
+<section class="card"><h2>Image</h2>
+<p class="note"><strong>Honest label:</strong> local image processing only — no machine learning, no object detection, no face recognition. Your image is processed on a canvas in this browser and never uploaded.</p>
+<label>Upload an image (PNG/JPG, max ~8 MB)<input type="file" id="file" accept="image/*"></label>
+<button class="alt" id="demoBtn">Use generated demo image</button>
+<div class="err" id="err"></div>
+<h3>Original</h3><canvas id="srcCanvas" width="320" height="240"></canvas>
+<h3>Processed</h3><canvas id="dstCanvas" width="320" height="240"></canvas>
+<div><button id="downloadBtn">Download processed PNG</button><span id="status" role="status"></span></div>
+</section>
+<section class="card"><h2>Filters</h2>
+<div id="filterBtns"></div>
+<label>Threshold level: <span id="thVal">128</span><input type="range" id="threshold" min="0" max="255" value="128"></label>
+<label>Brightness: <span id="brVal">0</span><input type="range" id="brightness" min="-100" max="100" value="0"></label>
+<label>Contrast: <span id="ctVal">0</span><input type="range" id="contrast" min="-100" max="100" value="0"></label>
+<label>Blur radius: <span id="blVal">2</span><input type="range" id="blurR" min="1" max="6" value="2"></label>
+<h2>Grayscale histogram</h2>
+<div class="hist" id="hist"></div>
+<p style="color:#7fa5b5;font-size:13px">256 intensity bins (0 = black on the left, 255 = white on the right), log-scaled bars.</p>
+<h2>Image stats</h2><div id="stats"><div class="empty">Load the demo image or upload one to see stats.</div></div>
+</section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
